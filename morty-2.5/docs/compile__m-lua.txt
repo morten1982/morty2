@@ -1,0 +1,10 @@
+make embedded lua 5.4 interpreter m-lua:
+
+.... dynamic:
+
+gcc -Wall -Wextra -O2 -o m-lua m-lua.c $(pkg-config --cflags --libs lua5.4)
+
+
+...  static:
+
+gcc -Wall -Wextra -O2 -rdynamic -o m-lua m-lua.c -I/usr/include/lua5.4 /usr/lib/x86_64-linux-gnu/liblua5.4.a -lm -ldl

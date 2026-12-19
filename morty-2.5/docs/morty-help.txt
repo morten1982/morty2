@@ -1,0 +1,136 @@
+Morty 2.5 - Morten's Terminal Text Editor
+-------------------------------------
+
+Shortcuts 
+
+[Editor]:
+---------
+
+ARROW-Keys         - Move cursor
+Shift Left / Right - unset / set mark at line
+Shift Up / Down    - the same if your terminal can do this
+ALT + Left / Right - set cursor at begin / end of line
+PAGE Up / Down     - Move Cursor one page up / down
+CTRL Left / Right  - select next / previous tab
+CTRL + N           - make new tab
+CTRL + U           - unset all marks, clear Clipboard
+CTRL + C           - copy marked lines -> in Clipboard
+CTRL + X           - cut marked lines -> in Clipboard
+CTRL + V           - paste Clipboard at postion
+CTRL + Z           - Undo
+CTRL + Y           - Redo
+CTRL + S           - Save file
+CTRL + O           - Open Filebrowser
+CTRL + F           - Find text (Enter starts search)
+F3 / Shift + F3    - Next / previous match, wrapping at file ends
+CTRL + R           - Find and replace
+TAB                - do tab or insert Autocomplete
+CTRL + H           - open Help
+CTRL + Q           - close tab; if last tab -> close Morty
+F5                 - execute script or compile file 
+F7                 - select Language for syntax highlighting
+F8                 - show compiler string -> you can add this if you want
+
+[Find / Replace]:
+-----------------
+
+Search is literal, case-sensitive, and stays within one line.
+The current match is cyan; other visible matches are yellow.
+The status line shows current/total matches (- means no match at cursor).
+Each tab remembers its own search. Search does not edit the file.
+Ctrl+F and an empty Enter clear the search/highlights.
+In a prompt: Ctrl+U clears input, Backspace deletes, Ctrl+C cancels.
+Ctrl+R: enter search text, then replacement (empty deletes).
+Review matches: Enter replaces one, F3 skips to next, Shift+F3 goes back.
+Ctrl+A replaces all original non-overlapping matches in one undo step.
+Ctrl+C returns to the editor. Ctrl+S saves changes as usual.
+
+[Filebrowser]:
+--------------
+
+CTRL + C           - Close Filebrowser
+CTRL + N           - Make new file or folder
+ENTER              - Select file or folder; if folder, open it
+UP / DOWN 
+PAGE Up / Down     - move selection
+DEL                - Delete selection, if folder: delete folder recursiv (!)
+                     -> so be careful 
+
+[Input]:
+--------
+
+UTF-8              - insert text
+BACKSPACE          - delete
+CTRL + C           - close
+ENTER              - do
+
+
+[What is Morty ?]
+
+Morty is a terminal code / text editor written in Lua using Ansi Escape Sequences.
+
+It started to become something like kilo (the c editor written in 1000 lines of code).
+But as times go by: I thought it would be great to do something like nano. 
+If you load a file -> the file extension make it ready for syntax highlighting.
+These Languages are supported:
+
+C, CPP, Rust, Pascal,
+Lua, Ruby, Python 
+
+you can add some more languages: they are hold in:
+highlighter.lua in /modules
+The Highlighter is as simple as possible: so multiline comments or strings are
+not supported.
+
+in commands.lua in /modules: you can change the commands to start with F5.
+For example: you can change gcc to another compiler of your choice.
+Make sure %s is present either once (script) or twice (compiled language).
+
+Morty accepts UTF-8 text on Linux. Umlaute, combining accents,
+wide CJK characters and multi-codepoint emoji use grapheme-aware
+cursor motion and editing. Clipboard text pasted by the terminal
+(bracketed paste) is one undoable edit. Unicode filenames work too.
+
+A UTF-8 terminal and suitable font are required. Terminal controls,
+invalid bytes and isolated invisible characters display safely.
+Bytes in an existing file are preserved unless edited. Tabs are
+shown as spaces; editing inside a tab expands that tab to spaces.
+Text is laid out left to right; bidi shaping depends on the terminal.
+
+Saving requires a writable folder for a temporary file. When asked
+to overwrite an existing file, press Enter to confirm or Ctrl+C to cancel.
+Morty preserves symlinks and refuses to replace multiply linked files.
+
+The Filebrowser requires luafilesystem (lfs) to do some file operation stuff.
+
+It uses some shared libs that can be found in /libs 
+raw_mode.so and resize.so 
+the c files can be found in /c_src
+and the how to compile this files can be found in /docs.
+
+raw_mode.so enables to set the editor in raw_mode;
+lua has no ability to do this so I have to "glue" it in a c file.
+
+resize.so captures SIGWINCH: the terminal resize event.
+Morty should be responsive if you change the terminal size
+This is another "Linux only" option.
+
+morty-gui is just a simple GTK2 program that holds an VTE Terminal widget to
+make morty.lua as a "window" in GUI mode.
+
+Feel free to use this as a blueprint for your stuff or just for learning Lua.
+I worked 7 weeks for it. Some parts are AI assisted. E.g:
+- the great UNDO / REDO stack :) 
+- and the Tabs.lua file.
+- mortylua.c has also some AI assisted things in it.
+  => it is a snapshot and static linked Lua 5.4 interpreter.
+- mortyrocks can install lua-modules via luarocks in the /lib section.
+ 
+I'm not a professional developer, just doing this at my freetime for fun.
+I used it to learn Lua (string manipulation, I/O stuff; Ansi Sequences)
+
+Feel free to fork it and make it better.
+
+Greetings
+
+Morten.

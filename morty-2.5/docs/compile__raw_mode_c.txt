@@ -1,0 +1,1 @@
+gcc -O2 -fPIC -shared -o raw_mode.so raw_mode.c $(pkg-config --cflags lua5.4)

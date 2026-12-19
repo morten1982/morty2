@@ -1,0 +1,1 @@
+gcc -O2 -Wall -Wextra -fPIC -shared -o resize.so resize.c $(pkg-config --cflags --libs lua5.4)
