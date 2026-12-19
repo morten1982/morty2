@@ -3,7 +3,7 @@
 
 # Morty 2.5 – Morten's Terminal Text Editor written in Lua
 
-This version of Morty ![Morty](https://www.github.com/morten1982/morty) has been completely refactored using 
+This version of - [morty](https://www.github.com/morten1982/morty) has been completely refactored using 
 the AI model Astra 6.3 and equipped with Unicode support. 
 
 Enjoy the beauty of this code !
