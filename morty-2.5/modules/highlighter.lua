@@ -422,7 +422,7 @@ do
     "consteval", "constexpr", "constinit", "co_await", "co_return",
     "co_yield", "decltype", "default", "delete", "do", "double",
     "dynamic_cast", "else", "enum", "explicit", "export", "extern",
-    "false", "float", "for", "friend", "goto", "if", "inline",
+    "false", "float", "for", "friend", "goto", "if", "int", "inline",
     "long", "mutable", "namespace", "new", "noexcept", "not",
     "not_eq", "nullptr", "operator", "or", "or_eq", "private",
     "protected", "public", "register", "reinterpret_cast", "requires",
